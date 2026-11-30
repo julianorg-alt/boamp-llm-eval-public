@@ -29,7 +29,12 @@ SCHEMA_MARGIN_TOKENS = 2000  # le schéma de sortie et le prompt système inject
 LEDGER = Path("data/costs-ledger.json")
 FREEZE = Path("docs/FREEZE.md")
 FREEZE_V2 = Path("docs/FREEZE-v2.md")
-FREEZE_FOR = {"holdout": FREEZE, "v2-test": FREEZE_V2}  # jeux lus seulement après un gel commité
+FREEZE_V3 = Path("docs/FREEZE-v3.md")
+FREEZE_FOR = {
+    "holdout": FREEZE,
+    "v2-test": FREEZE_V2,
+    "v3-test": FREEZE_V3,
+}  # jeux lus seulement après un gel commité
 MODELS = ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5")
 
 

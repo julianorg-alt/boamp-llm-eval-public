@@ -1,0 +1,38 @@
+{
+  "bornes_lots": [
+    3,
+    30
+  ],
+  "caracteres_test": 1567739,
+  "date_extraction": "2026-11-30",
+  "fenetre": [
+    "2026-11-25",
+    null
+  ],
+  "lots_test": 368,
+  "n_dev": 5,
+  "n_test": 60,
+  "rejets_dev": {
+    "deja_utilise": 0,
+    "examines": 16,
+    "hors_bornes_lots": 11,
+    "non_eforms_ou_sans_html": 0,
+    "telechargement_echoue": 0
+  },
+  "rejets_test": {
+    "deja_utilise": 0,
+    "examines": 216,
+    "hors_bornes_lots": 156,
+    "non_eforms_ou_sans_html": 0,
+    "telechargement_echoue": 0
+  },
+  "seed": "boamp-v3-20261130",
+  "sha256": {
+    "v3-dev": "e6fb624e404394d70c32728750c93f4d51eebb93d04b56b5f6a73ca7c47de3f4",
+    "v3-test": "56a95b123aa21fd44045eab9887af10ed335518259ccb7385a946c8bb6e105aa"
+  },
+  "source_pool": "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records",
+  "source_xml": "https://echanges.dila.gouv.fr/OPENDATA/BOAMP",
+  "taille_pool": 602,
+  "version": 3
+}
