@@ -2,7 +2,7 @@
 
 ## Protocole
 
-- Gel : `docs/FREEZE-v2.md`, commit `c582c88dfdd620f51c65280e9b539ce4e9a1be03`, posé avant tout appel sur le jeu de test.
+- Gel : `docs/FREEZE-v2.md`, commit `30818623188ff9ed35d6826d01c9fd6e2fbee22e`, posé avant tout appel sur le jeu de test.
 - Jeu de test : 500 avis nouveaux, publiés à partir du 2026-11-16 (JOUE 200, FNS 175, MAPA 125), dont 128 avec des critères d'attribution notés. Le lot de mise au point (30 avis) est exclu de ce rapport.
 - Prompt et schéma identiques à la v1 ; rendu corrigé (plus de suffixe de type après le libellé des critères). Effort `low`, `max_tokens` 8192, Message Batches API (tarif -50 %).
 - Métrique principale : `hard_global` (moyenne par champ des champs durs applicables). Bootstrap sur les avis (10000 tirages, graine 20261118).

@@ -1,7 +1,7 @@
 # Passation v2 (2026-11-25)
 
 ## État : terminé, branche `v2` poussée (pas de PR, pas de fusion : décision du propriétaire)
-- Gel : `docs/FREEZE-v2.md`, commit `c582c88dfdd620f51c65280e9b539ce4e9a1be03`, posé avant tout appel sur le jeu de test. Rapport : `reports/results-v2.md` (généré par `python -m boamp_eval.report_v2`).
+- Gel : `docs/FREEZE-v2.md`, commit `30818623188ff9ed35d6826d01c9fd6e2fbee22e`, posé avant tout appel sur le jeu de test. Rapport : `reports/results-v2.md` (généré par `python -m boamp_eval.report_v2`).
 - Trois lots (Message Batches, un passage chacun, 500 avis, 0 erreur de lot, 0 troncature, 0 réponse inexploitable). Coût : 3,1813 $ pour les trois lots (Haiku 0,0616 ; Sonnet 1,0365 ; Opus 2,0832), 3,185 $ avec le lot de mise au point ; registre 4,6099 $ cumulés sur 15 $, v2 sous le plafond de 8 $.
 
 ## Chiffres clés (`hard_global`, 500 avis)

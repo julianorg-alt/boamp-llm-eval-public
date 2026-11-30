@@ -6,7 +6,7 @@ A small, reproducible benchmark. It asks three Claude models to pull structured 
 
 The models are Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5. The nine fields are buyer, object, place of performance, procedure, deadline, CPV codes, lots, estimated amount and award criteria.
 
-Read the limits before the numbers. The input is not the published notice, and the confidence intervals overlap. The data does not rank the three models.
+Read the limits before the numbers. The input is not the published notice, and the confidence intervals overlap. On the first set the data does not rank the three models; on the second set (500 notices) only Opus over Haiku is established, by a small margin.
 
 ## What it does
 
@@ -53,7 +53,19 @@ uv run python -m boamp_eval.build --seed 20261118 --out data
 
 The BOAMP database changes over time, so a rebuild can differ from the committed files. The committed files are the reference.
 
-## Results
+## Second run: 500 new notices (v2)
+
+Protocol frozen before the first call (`docs/FREEZE-v2.md`, freeze commit `30818623188ff9ed35d6826d01c9fd6e2fbee22e`). 500 new notices (JOUE 200, FNS 175, MAPA 125), published 16 to 24 November 2026, none shared with the first set. Same prompt and schema, effort `low`, batch pricing. Full report: `reports/results-v2.md`; rebuild with `uv run python -m boamp_eval.report_v2`.
+
+| Model | Hard score, 500 notices [95 % CI] | Cost, 500 notices (USD) |
+|---|---|---|
+| Haiku 5.5 | 0.939 [0.924 ; 0.954] | 0.0616 |
+| Sonnet 5.5 | 0.943 [0.928 ; 0.958] | 1.0365 |
+| Opus 5.5 | 0.953 [0.939 ; 0.967] | 2.0832 |
+
+Paired differences, 98.33 % CI (decision rule fixed in advance): Opus minus Haiku +0.014 [+0.003 ; +0.025], established. Opus minus Sonnet +0.010 [-0.000 ; +0.022] and Sonnet minus Haiku +0.004 [-0.007 ; +0.014]: not established. The gap is small and holds for this set, this rendering, this prompt and this metric. `criteres` stays the weak field (0.720, 0.734, 0.776). Total cost of the three batches: 3.1813 USD (4.6099 USD for the whole project).
+
+## First run: 100 notices (v1)
 
 All figures come from `reports/results-2026-11.md`, which is generated from `data/runs/`. Same prompt, same schema and the same `max_tokens` (4096) for the three models, effort `low`, batch pricing.
 

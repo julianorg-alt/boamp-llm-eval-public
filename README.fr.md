@@ -6,7 +6,7 @@ Un petit banc d'essai reproductible. Trois modèles Claude extraient des champs 
 
 Les modèles sont Claude Haiku 5.5, Sonnet 5.5 et Opus 5.5. Les neuf champs : acheteur, objet, lieu d'exécution, procédure, date limite, codes CPV, lots, montant estimé et critères d'attribution.
 
-Lisez les limites avant les chiffres. L'entrée n'est pas l'avis publié, et les intervalles de confiance se recouvrent. Ces données n'établissent aucun classement des trois modèles.
+Lisez les limites avant les chiffres. L'entrée n'est pas l'avis publié, et les intervalles de confiance se recouvrent. Sur la première série, les données n'établissent aucun classement ; sur la seconde (500 avis), seul l'écart d'Opus sur Haiku est établi, et il est petit.
 
 ## Ce que fait l'outil
 
@@ -53,7 +53,19 @@ uv run python -m boamp_eval.build --seed 20261118 --out data
 
 La base du BOAMP évolue : une reconstruction peut différer des fichiers versionnés. Ce sont ces derniers qui font référence.
 
-## Résultats
+## Seconde série : 500 avis nouveaux (v2)
+
+Protocole gelé avant le premier appel (`docs/FREEZE-v2.md`, commit de gel `30818623188ff9ed35d6826d01c9fd6e2fbee22e`). 500 avis nouveaux (JOUE 200, FNS 175, MAPA 125), publiés du 16 au 24 novembre 2026, aucun commun avec la première série. Même consigne et même schéma, effort `low`, tarif lot. Rapport complet : `reports/results-v2.md` ; reconstruction par `uv run python -m boamp_eval.report_v2`.
+
+| Modèle | Score dur, 500 avis [IC 95 %] | Coût, 500 avis (USD) |
+|---|---|---|
+| Haiku 5.5 | 0,939 [0,924 ; 0,954] | 0,0616 |
+| Sonnet 5.5 | 0,943 [0,928 ; 0,958] | 1,0365 |
+| Opus 5.5 | 0,953 [0,939 ; 0,967] | 2,0832 |
+
+Différences appariées, IC à 98,33 % (règle de décision fixée d'avance) : Opus moins Haiku +0,014 [+0,003 ; +0,025], établi. Opus moins Sonnet +0,010 [-0,000 ; +0,022] et Sonnet moins Haiku +0,004 [-0,007 ; +0,014] : non établis. L'écart est petit et vaut pour ce jeu, ce rendu, cette consigne et cette métrique. `criteres` reste le champ faible (0,720, 0,734, 0,776). Coût des trois lots : 3,1813 $ (4,6099 $ pour tout le projet).
+
+## Première série : 100 avis (v1)
 
 Tous les chiffres viennent de `reports/results-2026-11.md`, généré depuis `data/runs/`. Même prompt, même schéma et même `max_tokens` (4096) pour les trois modèles, effort `low`, tarif lot.
 
