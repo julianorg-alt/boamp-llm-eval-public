@@ -6,7 +6,7 @@ Un petit banc d'essai reproductible. Trois modèles Claude extraient des champs 
 
 Les modèles sont Claude Haiku 5.5, Sonnet 5.5 et Opus 5.5. Les neuf champs : acheteur, objet, lieu d'exécution, procédure, date limite, codes CPV, lots, montant estimé et critères d'attribution.
 
-Lisez les limites avant les chiffres. L'entrée n'est pas l'avis publié, et les intervalles de confiance se recouvrent. Sur la première série, les données n'établissent aucun classement ; sur la seconde (500 avis), seul l'écart d'Opus sur Haiku est établi, et il est petit.
+Lisez les limites avant les chiffres. Sur les deux premières séries, l'entrée n'est pas l'avis publié, et les intervalles de confiance se recouvrent. Sur la première série, les données n'établissent aucun classement ; sur la seconde (500 avis), seul l'écart d'Opus sur Haiku est établi, et il est petit. La troisième série lit les pages publiées : Opus n'y fait pas mieux que Haiku.
 
 ## Ce que fait l'outil
 
@@ -53,6 +53,17 @@ uv run python -m boamp_eval.build --seed 20261118 --out data
 
 La base du BOAMP évolue : une reconstruction peut différer des fichiers versionnés. Ce sont ces derniers qui font référence.
 
+## Troisième série : 60 avis, page publiée (v3)
+
+Une tâche plus dure, choisie pour donner une chance à Opus, avec un protocole gelé avant le moindre appel sur le jeu de test (`docs/FREEZE-v3.md` : jeu, consigne, notation, règle de décision et empreintes SHA-256 de chaque fichier). Cette fois le modèle lit la page publiée de l'avis, tirée du dump XML de la DILA, et extrait chaque lot : titre, valeur et critères d'attribution. La référence vient des données structurées du même fichier. 60 avis JOUE parus à partir du 25 novembre 2026, tirés au hasard, aucun commun avec les séries précédentes. Haiku 5.5 et Opus 5.5, effort `low`, un seul passage, tarif lot. Rapport : `reports/results-v3.md` ; analyse : `uv run python reports/analyse_v3.py`.
+
+| Modèle | `v3_global`, 60 avis [IC 95 %] | Coût par avis (USD) |
+|---|---|---|
+| Haiku 5.5 | 0,853 [0,795 ; 0,906] | 0,00075 |
+| Opus 5.5 | 0,857 [0,799 ; 0,910] | 0,02986 |
+
+Opus moins Haiku : +0,004, IC 95 % apparié [-0,019 ; +0,027]. L'intervalle contient 0 : pas de différence démontrée, pour un coût par avis environ 40 fois plus élevé. Limites propres à cette série : 60 avis, Sonnet non lancé, le lot de dev (5 avis) saturé à 1,0 ; la référence est tirée du même fichier que la page publiée, ce n'est pas une vérité indépendante. Dans cette copie, les dates des commits sont celles de la publication ; le gel précède les appels dans le dépôt d'origine, et `batch.require_freeze` refuse tout appel sur le jeu de test sans gel commité.
+
 ## Seconde série : 500 avis nouveaux (v2)
 
 Protocole gelé avant le premier appel (`docs/FREEZE-v2.md`, commit de gel `30818623188ff9ed35d6826d01c9fd6e2fbee22e`). 500 avis nouveaux (JOUE 200, FNS 175, MAPA 125), publiés du 16 au 24 novembre 2026, aucun commun avec la première série. Même consigne et même schéma, effort `low`, tarif lot. Rapport complet : `reports/results-v2.md` ; reconstruction par `uv run python -m boamp_eval.report_v2`.
@@ -63,7 +74,7 @@ Protocole gelé avant le premier appel (`docs/FREEZE-v2.md`, commit de gel `3081
 | Sonnet 5.5 | 0,943 [0,928 ; 0,958] | 1,0365 |
 | Opus 5.5 | 0,953 [0,939 ; 0,967] | 2,0832 |
 
-Différences appariées, IC à 98,33 % (règle de décision fixée d'avance) : Opus moins Haiku +0,014 [+0,003 ; +0,025], établi. Opus moins Sonnet +0,010 [-0,000 ; +0,022] et Sonnet moins Haiku +0,004 [-0,007 ; +0,014] : non établis. L'écart est petit et vaut pour ce jeu, ce rendu, cette consigne et cette métrique. `criteres` reste le champ faible (0,720, 0,734, 0,776). Coût des trois lots : 3,1813 $ (4,6099 $ pour tout le projet).
+Différences appariées, IC à 98,33 % (règle de décision fixée d'avance) : Opus moins Haiku +0,014 [+0,003 ; +0,025], établi. Opus moins Sonnet +0,010 [-0,000 ; +0,022] et Sonnet moins Haiku +0,004 [-0,007 ; +0,014] : non établis. L'écart est petit et vaut pour ce jeu, ce rendu, cette consigne et cette métrique. `criteres` reste le champ faible (0,720, 0,734, 0,776). Coût des trois lots : 3,1813 $ (4,6099 $ pour le projet à la fin de cette série ; 6,6524 $ avec la v3, registre `data/costs-ledger.json`).
 
 ## Première série : 100 avis (v1)
 

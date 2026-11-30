@@ -64,3 +64,20 @@ Cumul (E2, E3, E4) : **1,4249 $ / 15 $** (463 entrées au registre).
 | test Opus 5.5 | 500 | 2,0832 | 0,00417 |
 
 Pire cas avant soumission : 73,67 $ (`max_tokens` 8192) ; garde au coût attendu, voir `docs/HANDOFF-v2.md`. Cumul du registre : 4,6099 $ / 15 $.
+
+## v3 dev (2026-11-30, 5 avis, tarif lot, effort `low`, source : `data/costs-ledger.json`, étiquettes `dev-*`)
+| Modèle | Avis | $ | $ par avis | v3_global |
+|---|---|---|---|---|
+| Haiku 5.5 | 5 | 0,0034 | 0,00068 | 1,0 |
+| Sonnet 5.5 | 5 | 0,0674 | 0,01348 | 1,0 |
+| Opus 5.5 | 5 | 0,1349 | 0,02698 | 1,0 |
+
+Total dev : 0,2057 $. Cumul du registre : **4,8156 $ / 15 $** (reste 10,18 $). Estimation de la série v3-test (n=60, extrapolation x12 du dev, non garantie, les 5 avis du dev ne sont pas forcément représentatifs) : Haiku 0,04 $, Sonnet 0,81 $, Opus 1,62 $ ; Haiku + Opus ≈ 1,66 $, les trois ≈ 2,5 $. Pire cas Haiku + Opus : 7,5 $ (voir HANDOFF).
+
+## v3 test (2026-11-30, 60 avis, tarif lot, effort `low`, source : `data/costs-ledger.json`, étiquettes `test-*`)
+| Modèle | Avis | $ | $ par avis | v3_global |
+|---|---|---|---|---|
+| Haiku 5.5 | 60 | 0,0451 | 0,00075 | 0,853 |
+| Opus 5.5 | 60 | 1,7917 | 0,02986 | 0,857 |
+
+Pire cas estimé avant soumission : 0,97 $ (Haiku) et 7,75 $ (Opus). Cumul du registre : **6,6524 $ / 15 $** (reste 8,35 $).

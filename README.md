@@ -6,7 +6,7 @@ A small, reproducible benchmark. It asks three Claude models to pull structured 
 
 The models are Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5. The nine fields are buyer, object, place of performance, procedure, deadline, CPV codes, lots, estimated amount and award criteria.
 
-Read the limits before the numbers. The input is not the published notice, and the confidence intervals overlap. On the first set the data does not rank the three models; on the second set (500 notices) only Opus over Haiku is established, by a small margin.
+Read the limits before the numbers. On the first two runs, the input is not the published notice, and the confidence intervals overlap. On the first set the data does not rank the three models; on the second set (500 notices) only Opus over Haiku is established, by a small margin. The third run reads the published pages: there Opus does no better than Haiku.
 
 ## What it does
 
@@ -53,6 +53,17 @@ uv run python -m boamp_eval.build --seed 20261118 --out data
 
 The BOAMP database changes over time, so a rebuild can differ from the committed files. The committed files are the reference.
 
+## Third run: 60 notices, published page (v3)
+
+A harder task, chosen to give Opus a chance, with the protocol frozen before any call on the test set (`docs/FREEZE-v3.md`: set, prompt, scoring, decision rule and SHA-256 fingerprints of every file). This time the model reads the notice's published page, taken from the DILA XML dump, and extracts every lot: title, value and award criteria. The reference comes from the structured data in the same file. 60 JOUE notices published from 25 November 2026, drawn at random, none shared with the earlier runs. Haiku 5.5 and Opus 5.5, effort `low`, a single pass, batch pricing. Report: `reports/results-v3.md`; analysis: `uv run python reports/analyse_v3.py`.
+
+| Model | `v3_global`, 60 notices [95 % CI] | Cost per notice (USD) |
+|---|---|---|
+| Haiku 5.5 | 0.853 [0.795 ; 0.906] | 0.00075 |
+| Opus 5.5 | 0.857 [0.799 ; 0.910] | 0.02986 |
+
+Opus minus Haiku: +0.004, paired 95 % CI [-0.019 ; +0.027]. The interval contains 0: no difference shown, for a cost per notice about 40 times higher. Limits of this run: 60 notices, Sonnet not run, the dev batch (5 notices) saturated at 1.0; the reference is drawn from the same file as the published page, so it is not independent ground truth. In this copy, commit dates are publication dates; the freeze precedes the calls in the source repository, and `batch.require_freeze` refuses any call on the test set without a committed freeze.
+
 ## Second run: 500 new notices (v2)
 
 Protocol frozen before the first call (`docs/FREEZE-v2.md`, freeze commit `30818623188ff9ed35d6826d01c9fd6e2fbee22e`). 500 new notices (JOUE 200, FNS 175, MAPA 125), published 16 to 24 November 2026, none shared with the first set. Same prompt and schema, effort `low`, batch pricing. Full report: `reports/results-v2.md`; rebuild with `uv run python -m boamp_eval.report_v2`.
@@ -63,7 +74,7 @@ Protocol frozen before the first call (`docs/FREEZE-v2.md`, freeze commit `30818
 | Sonnet 5.5 | 0.943 [0.928 ; 0.958] | 1.0365 |
 | Opus 5.5 | 0.953 [0.939 ; 0.967] | 2.0832 |
 
-Paired differences, 98.33 % CI (decision rule fixed in advance): Opus minus Haiku +0.014 [+0.003 ; +0.025], established. Opus minus Sonnet +0.010 [-0.000 ; +0.022] and Sonnet minus Haiku +0.004 [-0.007 ; +0.014]: not established. The gap is small and holds for this set, this rendering, this prompt and this metric. `criteres` stays the weak field (0.720, 0.734, 0.776). Total cost of the three batches: 3.1813 USD (4.6099 USD for the whole project).
+Paired differences, 98.33 % CI (decision rule fixed in advance): Opus minus Haiku +0.014 [+0.003 ; +0.025], established. Opus minus Sonnet +0.010 [-0.000 ; +0.022] and Sonnet minus Haiku +0.004 [-0.007 ; +0.014]: not established. The gap is small and holds for this set, this rendering, this prompt and this metric. `criteres` stays the weak field (0.720, 0.734, 0.776). Total cost of the three batches: 3.1813 USD (4.6099 USD for the project at the end of this run; 6.6524 USD with v3, ledger `data/costs-ledger.json`).
 
 ## First run: 100 notices (v1)
 
