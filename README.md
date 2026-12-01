@@ -53,6 +53,20 @@ uv run python -m boamp_eval.build --seed 20261118 --out data
 
 The BOAMP database changes over time, so a rebuild can differ from the committed files. The committed files are the reference.
 
+## Fourth run: initial notice plus corrective notice (v4)
+
+Task chosen because it needs several documents: the model reads an initial JOUE notice and the corrective notice (rectificatif) that modifies it, and returns the final state (deadline, subject, lots with title, value and criteria) and the list of changes (fields changed, lots added, removed or modified). Protocol frozen before any call (`docs/FREEZE-v4.md`, with two amendments committed before the test calls). 60 pairs drawn at random (seed `boamp-v4-20261130`) from the corrective notices of 1 September to 29 November 2026, 30 where only the deadline changes and 30 with at least one other change. The reference comes from the structured data of the two DILA XML files. Haiku 5.5, Sonnet 5.5 and Opus 5.5, effort `low`, one pass (then a second control pass, see below), batch pricing. Report: `reports/results-v4.md`; analysis: `uv run python reports/analyse_v4.py`.
+
+| Model | `v4_global`, 60 pairs [95 % CI] | Final state | Changes | Cost per pair (USD) |
+|---|---|---|---|---|
+| Haiku 5.5 | 0.873 [0.828 ; 0.914] | 0.895 | 0.850 | 0.00067 |
+| Sonnet 5.5 | 0.920 [0.882 ; 0.953] | 0.920 | 0.921 | 0.01300 |
+| Opus 5.5 | 0.899 [0.852 ; 0.940] | 0.917 | 0.881 | 0.02644 |
+
+Paired differences, 98.33 % CI (Bonferroni over 3 comparisons): Sonnet minus Haiku +0.048 [+0.015 ; +0.085], established. Opus minus Haiku +0.026 [-0.018 ; +0.070] and Opus minus Sonnet -0.021 [-0.057 ; +0.006]: not established. The largest model does not do better than the middle one on this task. Total cost of the series: 2.5306 USD (9.1829 USD for the project, ledger `data/costs-ledger.json`). Limits: a corrective notice published in the JOUE is a complete notice, so the final state can be read from it alone; only the list of changes needs both documents. 94 % of real changes are deadline shifts, which is why the sample is stratified and the global score does not reflect the real mix. Lot additions and removals are almost absent from the data (4 pairs in the feasibility count). All three models invented a final deadline on the 3 pairs where the reference has none. Changes in free text or in tender documents are not in the reference.
+
+Control run (second pass, same 60 pairs, same prompt, schema and scoring, amendment 3 of the freeze committed before the calls; report `reports/results-v4-pass2.md`): `v4_global` Haiku 0.877, Sonnet 0.916, Opus 0.910. Sonnet minus Haiku holds: +0.039, 98.33 % CI [+0.002 ; +0.077] (first pass +0.048). Opus minus Sonnet is again not established on `v4_global` (-0.006, CI [-0.021 ; +0.005]). Mean of the two passes per pair: Haiku 0.875, Sonnet 0.918, Opus 0.904; Sonnet minus Haiku +0.043 [+0.013 ; +0.077]. Between passes the score of a pair changed for 13 of 60 pairs with Haiku, 3 with Sonnet and 3 with Opus. Cost of the second pass: 2.4148 USD (11.5978 USD for the project). The lower bound of the second-pass interval is close to 0, and both passes use the same 60 pairs: they measure the models' answer variability, not a new sample of notices. In this copy, commit dates are publication dates; the freeze and its three amendments precede the calls in the source repository.
+
 ## Third run: 60 notices, published page (v3)
 
 A harder task, chosen to give Opus a chance, with the protocol frozen before any call on the test set (`docs/FREEZE-v3.md`: set, prompt, scoring, decision rule and SHA-256 fingerprints of every file). This time the model reads the notice's published page, taken from the DILA XML dump, and extracts every lot: title, value and award criteria. The reference comes from the structured data in the same file. 60 JOUE notices published from 25 November 2026, drawn at random, none shared with the earlier runs. Haiku 5.5 and Opus 5.5, effort `low`, a single pass, batch pricing. Report: `reports/results-v3.md`; analysis: `uv run python reports/analyse_v3.py`.

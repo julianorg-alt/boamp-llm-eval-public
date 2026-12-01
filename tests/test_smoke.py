@@ -145,7 +145,7 @@ def test_submit_refuses_a_batch_that_would_break_the_budget(tmp_path):
 
 def test_ledger_total_matches_the_published_spend():
     ledger = costs.CostLedger(ROOT / "data/costs-ledger.json")
-    later = ("v2-", "dev-", "test-")
+    later = ("v2-", "v4-", "dev-", "test-")
     v1 = sum(e["cost_usd"] for e in ledger.entries if not e["label"].startswith(later))
-    assert round(v1, 2) == 1.42  # dépense v1 ; les passages v2 et v3 sont comptés à part
+    assert round(v1, 2) == 1.42  # dépense v1 ; les passages v2, v3 et v4 sont comptés à part
     assert ledger.total_usd < ledger.cap_usd

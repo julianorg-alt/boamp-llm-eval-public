@@ -81,3 +81,30 @@ Total dev : 0,2057 $. Cumul du registre : **4,8156 $ / 15 $** (reste 10,18 $). E
 | Opus 5.5 | 60 | 1,7917 | 0,02986 | 0,857 |
 
 Pire cas estimé avant soumission : 0,97 $ (Haiku) et 7,75 $ (Opus). Cumul du registre : **6,6524 $ / 15 $** (reste 8,35 $).
+
+## v4 dev (2026-11-30, 4 paires, tarif lot, effort `low`, source : `data/costs-ledger.json`, étiquettes `dev-*` créées par la série v4, lots `v4-dev-*`)
+| Modèle | Paires | $ | $ par paire | v4_global |
+|---|---|---|---|---|
+| Haiku 5.5 | 4 | 0,0020 | 0,00050 | 0,975 |
+| Sonnet 5.5 | 4 | 0,0405 | 0,01013 | 1,0 |
+| Opus 5.5 | 4 | 0,0810 | 0,02025 | 1,0 |
+
+Total dev : 0,1235 $ (usage technique, exclu des résultats).
+
+## v4 test (2026-11-30, 60 paires, tarif lot, effort `low`, étiquettes `v4-test-*`)
+| Modèle | Paires | $ | $ par paire | v4_global |
+|---|---|---|---|---|
+| Haiku 5.5 | 60 | 0,0405 | 0,00067 | 0,873 |
+| Sonnet 5.5 | 60 | 0,7801 | 0,01300 | 0,920 |
+| Opus 5.5 | 60 | 1,5865 | 0,02644 | 0,899 |
+
+Total test : 2,4071 $ ; total v4 : 2,5306 $. Pire cas estimé avant soumission avec `max_tokens` 10000 : 0,97 $ (Haiku), 3,89 $ (Sonnet), 7,77 $ (Opus) ; garde ramenée à 3000 jetons de sortie par paire (avenant 1 du gel). Cumul du registre : **9,1829 $ / 15 $** (reste 5,82 $).
+
+## v4 test, 2e passage de contrôle (2026-12-01, 60 paires, tarif lot, effort `low`, étiquettes `v4-test2-*`)
+| Modèle | Paires | $ | $ par paire | v4_global |
+|---|---|---|---|---|
+| Haiku 5.5 | 60 | 0,0404 | 0,00067 | 0,877 |
+| Sonnet 5.5 | 60 | 0,7821 | 0,01304 | 0,916 |
+| Opus 5.5 | 60 | 1,5923 | 0,02654 | 0,910 |
+
+Total 2e passage : 2,4148 $ (1er passage : 2,4071 $). Cumul du registre : **11,5978 $ / 15 $** (reste 3,40 $). Avenant 3 du gel commité avant les appels ; garde de budget de `v4_run.submit` inchangée.
