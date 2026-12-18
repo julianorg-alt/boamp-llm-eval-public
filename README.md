@@ -2,6 +2,8 @@
 
 Français : [README.fr.md](README.fr.md)
 
+Write-up on LinkedIn: [Three Claude models, 500 French public tenders](https://www.linkedin.com/pulse/three-claude-models-500-french-public-tenders-small-edge-bringold-r6zwe/). French version: [Trois modèles Claude face à 500 avis du BOAMP](https://www.linkedin.com/pulse/trois-mod%C3%A8les-claude-face-%C3%A0-500-avis-du-boamp-un-petit-bringold-eaule/).
+
 A small, reproducible benchmark. It asks three Claude models to pull structured fields out of French public procurement notices (BOAMP) and scores each field against a reference. Everything is in the repository: the 100-notice dataset, the raw model responses, the scoring code, and the cost accounting.
 
 The models are Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5. The nine fields are buyer, object, place of performance, procedure, deadline, CPV codes, lots, estimated amount and award criteria.

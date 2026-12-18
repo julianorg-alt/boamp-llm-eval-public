@@ -2,6 +2,8 @@
 
 English: [README.md](README.md)
 
+Article sur LinkedIn : [Trois modèles Claude face à 500 avis du BOAMP](https://www.linkedin.com/pulse/trois-mod%C3%A8les-claude-face-%C3%A0-500-avis-du-boamp-un-petit-bringold-eaule/). Version anglaise : [Three Claude models, 500 French public tenders](https://www.linkedin.com/pulse/three-claude-models-500-french-public-tenders-small-edge-bringold-r6zwe/).
+
 Un petit banc d'essai reproductible. Trois modèles Claude extraient des champs structurés d'avis de marchés publics français (BOAMP), et chaque champ est noté face à une référence. Tout est dans le dépôt : les 100 avis, les réponses brutes des modèles, le code de notation et le suivi des coûts.
 
 Les modèles sont Claude Haiku 5.5, Sonnet 5.5 et Opus 5.5. Les neuf champs : acheteur, objet, lieu d'exécution, procédure, date limite, codes CPV, lots, montant estimé et critères d'attribution.
